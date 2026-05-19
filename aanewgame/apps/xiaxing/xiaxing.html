@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏兴文化 - 与时代同行，定义下一代娱乐产业</title>
+    <link rel="stylesheet" href="xiaxing.css">
+</head>
+<body>
+
+    <!-- 统一导航栏 -->
+    <header class="navbar">
+        <div class="logo">夏兴文化 <span class="sub-logo">XIAXING CULTURE</span></div>
+        <nav class="nav-links">
+            <a href="#" class="nav-item active" id="nav-home" onclick="switchPage('home')">首页</a>
+            <a href="#" class="nav-item" id="nav-about" onclick="switchPage('about')">关于夏兴</a>
+            <a href="#" class="nav-item login-btn" onclick="openLoginModal()">员工登录</a>
+        </nav>
+    </header>
+
+    <!-- 核心视图容器 -->
+    <main class="content-wrapper">
+        
+        <!-- 1. 首页 -->
+        <section id="page-home" class="page-section active">
+            <div class="hero-banner">
+                <div class="group-tag">XIAXING ENTERTAINMENT GROUP</div>
+                <h1>与时代同行，定义下一代娱乐产业。</h1>
+                <p>国内领先的综合娱乐传媒旗舰，以内容为核心，以人才为驱动，构建全球化文化生态。</p>
+            </div>
+            
+            <div class="grid-container">
+                <div class="card">
+                    <h3>最新动态</h3>
+                    <p>夏兴文化艺人矩阵及内容项目迈入新里程！截至2026年，集团旗下多媒体矩阵全网累计覆盖用户已正式突破百亿人次，继续领跑华语娱乐核心航标。</p>
+                </div>
+                <div class="card">
+                    <h3>核心驱动：星河学院</h3>
+                    <p>作为旗下核心的青年艺人发展平台，星河学院致力于建立更加科学、系统、完备的人才培养机制。围绕表演、镜头表达、音乐舞台、媒体沟通、心理素养及公共表达等全周期维度，源源不断为行业输送兼具专业能力与社会影响力的新生代文化力量。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 关于夏兴 -->
+        <section id="page-about" class="page-section">
+            <div class="about-grid">
+                <!-- 左侧：高管致辞 -->
+                <div class="about-left">
+                    <div class="ceo-speech-box">
+                        <div class="quote-icon">“</div>
+                        <h3>董事长致辞</h3>
+                        <p class="speech-p">过去十余年，中国娱乐产业经历了高速发展与深刻变革。</p>
+                        <p class="speech-p">在流量、技术与内容不断重构行业的今天，我们始终相信：真正能够被时间留下的，仍然是人与内容之间最真实的情感连接。</p>
+                        <p class="speech-p">夏兴文化始终坚持长期主义，坚持尊重创作、尊重市场、尊重人才成长规律。我们不仅希望打造优秀艺人，更希望建立一种更加健康、稳定、可持续的行业生态。</p>
+                        <p class="speech-p">未来，夏兴文化将继续以开放姿态拥抱全球文化产业变革，与更多年轻创作者同行。</p>
+                        <div class="speech-sign">—— 夏兴集团董事长 赵天全</div>
+                    </div>
+
+                    <div class="structure-box">
+                        <h3>公司组织架构</h3>
+                        <div class="struct-list">
+                            <div class="struct-item"><strong>艺人经纪事业部：</strong>负责艺人长期发展与品牌价值运营。</div>
+                            <div class="struct-item"><strong>内容制作中心：</strong>覆盖影视、综艺、短剧及新媒体内容开发。</div>
+                            <div class="struct-item"><strong>商业品牌中心：</strong>为品牌客户提供整合营销与艺人合作解决方案。</div>
+                            <div class="struct-item"><strong>星河学院：</strong>青年艺人培养与国际交流平台。</div>
+                            <div class="struct-item"><strong>公共事务中心：</strong>负责公益项目与社会责任建设。</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：简介与时间轴 -->
+                <div class="about-right">
+                    <div class="company-intro">
+                        <h2>夏兴文化简介</h2>
+                        <p class="intro-text">夏兴文化传媒有限公司（以下简称“夏兴文化”）成立于2010年，是夏兴集团旗下核心文化产业平台之一。</p>
+                        <p class="intro-text">作为国内领先的综合娱乐传媒企业，夏兴文化长期深耕艺人经纪、影视投资制作、综艺开发、音乐企划、品牌营销及青年艺人培养等领域，已形成覆盖内容生产、艺人运营、商业合作与国际传播的全产业生态体系。</p>
+                        <p class="intro-text">依托集团资源优势与成熟的工业化内容能力，夏兴文化持续推动中国娱乐产业专业化、体系化与国际化发展，累计服务数百位艺人及行业合作伙伴，打造多部具有社会影响力与市场价值的影视综艺作品。</p>
+                        <p class="intro-text">公司始终坚持“长期主义”发展理念，致力于建立可持续、多维度的人才成长机制，为行业输送兼具专业能力与社会影响力的新生代文化力量。</p>
+                    </div>
+
+                    <div class="timeline-container">
+                        <h3>发展历程</h3>
+                        <div class="timeline">
+                            <div class="timeline-item"><span class="year">2010</span><span class="event">夏兴文化正式成立，开启艺人经纪与影视投资业务。</span></div>
+                            <div class="timeline-item"><span class="year">2013</span><span class="event">建立“星河计划”新人培养体系，开始系统化青年艺人孵化。</span></div>
+                            <div class="timeline-item"><span class="year">2015</span><span class="event">签约多位头部艺人，首次实现年度全平台热度领先。</span></div>
+                            <div class="timeline-item"><span class="year">2017</span><span class="event">成立内容制作中心，完成从经纪公司向综合内容平台转型。</span></div>
+                            <div class="timeline-item"><span class="year">2018</span><span class="event">影视、综艺、音乐三大业务板块全面升级，战略合作覆盖国内主流平台。</span></div>
+                            <div class="timeline-item"><span class="year">2020</span><span class="event">与多个娱乐机构、卫视、平台建立长期合作机制。</span></div>
+                            <div class="timeline-item"><span class="year">2021</span><span class="event">“青年演员扶持计划”正式启动，构建行业长期人才培养生态。</span></div>
+                            <div class="timeline-item"><span class="year">2026</span><span class="event">夏兴文化艺人矩阵及内容项目累计覆盖用户超百亿人次。</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+
+
+        </section>
+    </main>
+
+    <!-- 员工登录模态弹窗 -->
+    <div class="modal-overlay" id="login-modal" onclick="closeLoginModalOnOverlay(event)">
+        <div class="login-box">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h3>夏兴内部系统登录</h3>
+            <p class="login-tips">仅供夏兴集团在职员工认证登录</p>
+            
+            <div class="input-group">
+                <label for="username">工号/邮箱</label>
+                <input type="text" id="username" placeholder="请输入内部工号或邮箱">
+            </div>
+            <div class="input-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="请输入密码">
+            </div>
+            
+            <div id="error-msg" class="error-msg"></div>
+            <button class="submit-btn" onclick="handleLogin()">登 录</button>
+        </div>
+    </div>
+
+    <script src="xiaxing.js"></script>
+</body>
+</html>

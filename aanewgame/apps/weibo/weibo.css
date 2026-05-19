@@ -1,0 +1,452 @@
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+
+.search-wrapper {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+}
+
+.search-wrapper input {
+    background: transparent;
+    border: none;
+    outline: none;
+    margin-left: 8px;
+    width: 200px;
+}
+
+/* 导航栏右侧对齐 */
+.weibo-nav {
+    display: flex;
+    justify-content: space-between; /* 让搜索框在左，退出在右 */
+    align-items: center;
+    margin-top: 5px;
+    background: #f2f2f2;
+    padding: 8px 15px;
+    border-bottom: 1px solid #f2f2f2;
+    top: 0;
+    z-index: 100;
+}
+
+/* 退出按钮样式 */
+.logout-btn {
+    background: none;
+    border: 1px solid #ddd;
+    color: #666;
+    padding: 5px 12px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+    margin-top: 5px;
+}
+
+.logout-btn:hover {
+    background-color: #ff8200; /* 鼠标悬停变橙色 */
+    color: white;
+    border-color: #ff8200;
+}
+
+/* 个人信息区 */
+.profile-section {
+    background: #f2f2f2;
+    padding: 10px 0 15px 0;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+
+/* 修改头像容器 */
+.main-avatar-container {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden; /* 关键：隐藏超出圆圈的部分 */
+    border: 2px solid #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.sub-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden; /* 关键 */
+    margin-right: 12px;
+}
+
+/* 统一控制图片样式 */
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 关键：图片会自动裁剪以填充容器，不会变形 */
+    display: block;
+}
+
+/*个人主页昵称*/
+.profile-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px; /* 与下方数据栏保持距离 */
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* 优化：如果昵称太长，可以限制宽度并显示省略号 */
+.profile-name {
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: space-around;
+    max-width: 400px;
+    margin: 0 auto;
+    font-size: 14px;
+    color: #666;
+}
+
+.stat-item b {
+    color: #333;
+    font-size: 16px;
+}
+
+.profile-bio {
+    display: flex;
+    align-items: center;    /* 垂直居中对齐图标和文字 */
+    justify-content: center; /* 如果个人资料卡片是全居中排版，使整个简介内容居中 */
+    font-size: 13px;
+    color: #808080;         /* 统一整行的灰色调 */
+    margin: 8px 0 15px 0;
+}
+
+/* 针对方案 A 的小图标样式 */
+.bio-icon {
+    margin-right: 4px;      /* 图标与右侧文字的间距 */
+    font-size: 14px;
+    opacity: 0.7;           /* 让图标稍微淡化，更显精致 */
+}
+/* 微博卡片 */
+.weibo-card {
+    background: #fff;
+    margin: 10px auto;
+    max-width: 950px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.sub-avatar {
+    width: 40px;
+    height: 40px;
+    background: #eee;
+    border-radius: 50%;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.nickname {
+    font-weight: bold;
+    color: #333;
+}
+
+.post-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.post-body {
+    padding: 0 12px 15px 12px;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* 卡片底部按钮 */
+.card-footer {
+    display: flex;
+    border-top: 1px solid #f2f2f2;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.footer-btn {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.footer-btn:hover {
+    background: #f9f9f9;
+}
+
+.footer-btn:not(:last-child) {
+    border-right: 1px solid #f2f2f2;
+}
+
+/* 微博图片容器 */
+.weibo-image-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;           /* 图片之间的间距 */
+    margin: 10px 0;     /* 上下间距 */
+}
+
+/* 单张图片的样式 */
+.weibo-post-img {
+    max-width: 240px;   /* 限制单张图的最大宽度 */
+    max-height: 180px;  /* 限制单张图的最大高度 */
+    border-radius: 4px; /* 微博标志性的圆角 */
+    object-fit: cover;  /* 裁剪多余部分，保证图片不缩放变形 */
+    cursor: zoom-in;    /* 鼠标放上去显示放大镜指针 */
+    transition: transform 0.2s;
+}
+
+.weibo-post-img:hover {
+    filter: brightness(0.9); /* 鼠标悬停稍稍变暗提示可点击 */
+}
+
+/* 进阶：如果是多张图（比如解密线索拼图），可以限制每张图大小让它们排成九宫格 */
+.weibo-image-box:has(.weibo-post-img:nth-child(2)) .weibo-post-img {
+    width: 120px;
+    height: 120px;
+}
+
+/* 转发框整体样式 */
+.repost-container {
+    background-color: #f7f7f7; /* 稍深的灰色背景 */
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+/* 原作者昵称 */
+.repost-user {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* 原微博正文 */
+.repost-content {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* 转发框内部的底部信息 */
+.repost-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.repost-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.repost-stats {
+    font-size: 12px;
+    color: #999;
+    display: flex;
+    gap: 15px;
+}
+
+/* 补充：VIP小图标（可选，增加真实感） */
+.vip-icon {
+    color: #ff8200;
+    font-size: 12px;
+}
+
+
+/* 评论区整体 */
+.comment-section {
+    background-color: #fafafa;
+    border-top: 1px solid #eee;
+    padding: 10px 15px;
+}
+
+.comment-item {
+    display: flex;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.comment-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.comment-content {
+    flex: 1;
+    font-size: 13px;
+}
+
+/* 只给昵称上色 */
+.comment-user {
+    color: #eb7350; /* 微博经典的橙色 */
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 评论内容样式 */
+.comment-body {
+    color: #333333; /* 深灰色，接近黑色 */
+    font-weight: normal;
+}
+
+/* 修正：如果之前你在 .comment-user 里写了 color，请确保它不影响其他元素 */
+.comment-text {
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.badge-author {
+    background-color: #ff8200; /* 微博标志性的橙黄色 */
+    color: #ffffff;            /* 白色文字 */
+    font-size: 10px;           /* 字体要非常小 */
+    padding: 1px 3px;          /* 增加一点内边距，让背景撑开 */
+    border-radius: 2px;        /* 轻微圆角 */
+    margin-left: 4px;          /* 与名字保持一点距离 */
+    vertical-align: middle;    /* 让标签与文字对齐 */
+    display: inline-block;     /* 确保间距生效 */
+    line-height: 1;            /* 调整行高防止撑高行距 */
+    font-weight: normal;       /* 标签文字不需要加粗 */
+}
+.at-user {
+    color: #507daf; /* 蓝色提到的用户 */
+}
+
+.comment-info {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* 楼中楼效果：左侧缩进线 */
+.sub-comment-list {
+    margin-top: 10px;
+    padding-left: 12px;
+    border-left: 2px solid #eee; /* 图片中的灰色竖线 */
+}
+
+.sub-comment-item {
+    margin-bottom: 10px;
+}
+/* 搜索下拉结果 */
+.search-dropdown {
+    position: absolute;
+    top: 50px;
+    width: 250px;
+    height: 35px;
+    background: rgb(255, 255, 255);
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.search-result-item {
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.search-result-item:hover {
+    background: #f9f9f9;
+}
+
+/* 隐藏部分 */
+.hidden { display: none; }
+
+/* 生日专属卡片外框 */
+.birthday-card {
+    border: 2px solid #ffccd5 !important; /* 淡淡的粉色边框 */
+    background: #fffafb !important;       /* 带有极其微弱的粉色温暖底色 */
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* 🎁 核心：模仿微博生日大横幅 🎁 */
+.birthday-banner {
+    margin-top: 12px;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, #fff0f2 0%, #ffe3e7 100%); /* 渐变粉色底图 */
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #ffb6c1;
+    box-shadow: inset 0 0 10px rgba(255,182,193,0.2);
+}
+
+/* 蛋糕大图标律动效果 */
+.cake-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+    animation: cakeBounce 2s infinite ease-in-out; /* 增加微微浮动的动画，增加精致感 */
+}
+
+.birthday-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e52e71; /* 微博生日标志性玫粉色 */
+    margin-bottom: 4px;
+}
+
+.birthday-subtitle {
+    font-size: 12px;
+    color: #9370db; /* 紫罗兰色辅助字 */
+}
+
+/* 蛋糕微微上下浮动的动画 */
+@keyframes cakeBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* 仅自己可见的顶部状态条 */
+.private-post-status {
+    padding: 10px 0;          /* 上下间距 */
+    margin-bottom: 10px;      /* 和下方头像昵称栏的距离 */
+    margin-left: 10px;
+    font-size: 13px;          /* 字号偏小 */
+    color: #939393;           /* 微博标准的官方辅助灰色 */
+    border-bottom: 1px solid #f2f2f2; /* 淡淡的灰色分割线 */
+    display: flex;
+    align-items: center;
+}
+
+/* 如果你想让卡片内侧有细微的变化，也可以让隐私微博的背景稍微区别于普通微博（选加） */
+.weibo-card:has(.private-post-status) {
+    border-left: 3px solid #ccc; /* 比如可以在左侧加一条淡淡的提示线，或者保持原样 */
+}

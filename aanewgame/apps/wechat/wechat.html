@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="wechat.css">
+    <style>
+        /* 内部样式只保留列表特有的，避免冲突 */
+        .chat-item.selected { background-color: #c7c6c6 !important; }
+        .wc-empty-state { 
+            display: flex; align-items: center; justify-content: center; 
+            height: 100%; color: #ccc; font-size: 30px; 
+        }
+        /* 这里的设置确保 header 不会乱 */
+        .chat-header { height: 50px; padding: 0 20px; display: flex; align-items: center; border-bottom: 1px solid #ddd; background: #f5f5f5; }
+        .chat-user-name { font-size: 16px; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+    <div class="wechat-container">
+        <!-- 1. 侧边栏 -->
+        <div class="wc-sidebar">
+            <img src="../../images/touxiang_wo.jpg" class="my-avatar">
+            <!-- 聊天图标：点击回到初始状态或保持当前 -->
+            <div class="sb-icon active" onclick="showChat()">💬</div>
+            <!-- 朋友圈图标：确保 ID 和调用正确 -->
+            <div class="sb-icon" onclick="showMoments()" style="cursor: pointer;">🎡</div>
+        </div>
+
+        <!-- 2. 列表区 -->
+        <div class="wc-list">
+            <div class="search-wrap"><input type="text" class="wc-search" placeholder="搜索"></div>
+            
+            <!-- 注意：这里必须加上 onclick 才能点击切换 -->
+            <!-- 妈妈 -->
+            <div class="chat-item pinned" onclick="showChat('mama')">
+                <div class="chat-avatar-wrapper">
+                    <img src="../../images/touxiang_mama.jpg" class="chat-avatar">
+                    <!-- 妈妈没有红点，所以这里不写 span -->
+                </div>
+                <div class="chat-info">
+                    <div class="chat-name">妈妈</div>
+                    <div class="chat-preview">好，我们等你回来</div>
+                </div>
+            </div>
+
+            <div class="chat-item" onclick="showChat('chuyue')">
+                <div class="chat-avatar-wrapper">
+                    <img src="../../images/touxiang_chuyue.jpg" class="chat-avatar">
+                    <!-- 红点标签，给它一个特定的 ID 方便后面用 JS 隐藏 -->
+                    <span id="badge-chuyue" class="badge">3</span>
+                </div>
+                <div class="chat-info">
+                    <div class="chat-name">楚月</div>
+                    <div class="chat-preview">你能帮帮我吗？</div>
+                </div>
+            </div>
+
+            <div class="chat-item" onclick="showChat('selena')">
+                <div class="chat-avatar-wrapper">
+                    <img src="../../images/touxiang_Selena.jpg" class="chat-avatar">
+                </div>
+                <div class="chat-info">
+                    <div class="chat-name">Selena</div>
+                    <div class="chat-preview">收到</div>
+                </div>
+            </div>
+
+            <div class="chat-item" onclick="showChat('chuyang')">
+                <div class="chat-avatar-wrapper">
+                    <img src="../../images/touxiang_chuyang.jpg" class="chat-avatar">
+                </div>                
+                <div class="chat-info">
+                    <div class="chat-name">楚阳</div>
+                    <div class="chat-preview">好，早点休息</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. 主内容区 (只有这一个容器) -->
+        <div class="wc-main">
+            <!-- 默认空白页 -->
+            <div id="chat-blank" class="chat-panel active">
+                <div class="wc-empty-state">点击消息列表查看信息</div>
+            </div>
+        <!--微信聊天记录-->
+            <!-- 妈妈的聊天面板 -->
+            <div id="chat-mama" class="chat-panel">
+                <div class="chat-header"><span class="chat-user-name">妈妈</span></div>
+                <div class="chat-content">
+                    <div class="chat-time">4月27日 21:37</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_mama.jpg" class="msg-avatar">
+                        <div class="msg-bubble">小宝 五一放假回来吗</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">可能不回…要加班</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_mama.jpg" class="msg-avatar">
+                        <div class="msg-bubble">这么忙呀</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_mama.jpg" class="msg-avatar">
+                        <div class="msg-bubble">都好久没回来了</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">我可能端午假期回来吧，正好回来过个生日</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_mama.jpg" class="msg-avatar">
+                        <div class="msg-bubble">哦？打算今年按农历过生日呀</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">因为刚好那天还是父亲节嘛</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_mama.jpg" class="msg-avatar">
+                        <div class="msg-bubble">好，我们等你回来</div>
+                    </div>
+                </div>
+                <div class="chat-footer">
+                    <div class="footer-icons">☺ 📂 ✂ 📞</div>
+                    <button class="send-btn">发送(S)</button>
+                </div>
+            </div>
+
+            <!-- 楚月的聊天面板 -->
+            <div id="chat-chuyue" class="chat-panel">
+                <div class="chat-header"><span class="chat-user-name">楚月</span></div>
+                <div class="chat-content">
+                    <div class="chat-time">4月30日 18:19</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">兰兰姐，不好意思打扰了</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">你最近和我姐姐有联系吗</div>
+                    </div>
+                   <div class="message right">
+                        <div class="msg-bubble">前几天有</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                   <div class="message right">
+                        <div class="msg-bubble">咋啦月亮，你姐不是回漓川了吗</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">是啊</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">但是这两天，她人不见了，谁的消息电话都不回…</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">啊？</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">我看看，上次我和她聊天是在4月27日晚上9点左右</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">她就是从这之后失联的</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">发了条朋友圈，就再也没能联系到她</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">报警了吗</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                   <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">还没有，还没到24小时…</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">先报警，没到24小时也能报的</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">别慌别慌，她失踪前有没有什么反常？</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                   <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">我现在想不起来，大脑一片空白</div>
+                    </div>
+                   <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">兰兰姐，你跟我姐中学的时候关系最好</div>
+                    </div>
+                  <div class="message left">
+                        <img src="../../images/touxiang_chuyue.jpg" class="msg-avatar">
+                        <div class="msg-bubble">你能帮帮我吗？</div>
+                    </div>
+
+                </div>
+                     <div class="chat-footer">
+                    <div class="footer-icons">☺ 📂 ✂ 📞</div>
+                    <button class="send-btn">发送(S)</button>
+                </div>
+            </div>
+
+            <!-- 楚阳的聊天面板 -->
+            <div id="chat-chuyang" class="chat-panel">
+                <div class="chat-header"><span class="chat-user-name">楚阳</span></div>
+                <div class="chat-content">
+                    <div class="chat-time">4月27日 19:18</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="message-bubble">
+                            <img src="../../images/hezhao.png" class="chat-img">
+                        </div>                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">今天整理房间翻出来的</div>
+                    </div>
+                    <div class="chat-time">4月27日 20:53</div>
+                   <div class="message right">
+                        <div class="msg-bubble">哇……这是刚刚上高一的时候拍的吗</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                   <div class="message right">
+                        <div class="msg-bubble">我们那时候好青春啊！！</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">真是怀念</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">是啊，楚月帮我们拍的，我们俩刚刚打扫卫生翻出来</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">才下班吗？</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">已力竭</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">好辛苦啊</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">已崩溃</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">听月亮说，你回漓川工作啦？</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">嗯，家人们还是希望能回去陪他们</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">真好啊！</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">嗯……</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">你五一准备回来吗？好久不见了</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">唉……应该不回</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">下次下次！真的好久不见了</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_chuyang.jpg" class="msg-avatar">
+                        <div class="msg-bubble">好，早点休息</div>
+                    </div>
+                </div>
+                     <div class="chat-footer">
+                    <div class="footer-icons">☺ 📂 ✂ 📞</div>
+                    <button class="send-btn">发送(S)</button>
+                </div>
+            </div>
+            <!-- 组长的聊天面板 -->
+            <div id="chat-selena" class="chat-panel">
+                <div class="chat-header"><span class="chat-user-name">Selena</span></div>
+                <div class="chat-content">
+                    <div class="chat-time">4月27日 12:57</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">14:30 room3 开会 客户要求对齐新方案</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">好的</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="chat-time">4月27日 16:02</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">服了，又又又让换数据</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">算鸟算鸟，已习惯</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">下午更新一下进度表</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">OK</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="chat-time">4月27日 20:07</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">新素材搭的时候注意一下新要求</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">OKK</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">Selena姐 五一有机会休吗</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">理论上能休一天</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">剩下的，做好没有的准备…</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">懂了。</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">我跟老板争取一下</div>
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">看看端午能不能调，多补几天</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">姐，你是我永远的姐</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">土死了</div>
+                    </div>              
+                    <div class="chat-time">4月28日 19:26</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">提案PPT做好发我看一下</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">好的，把新数据口径同步进去吗</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">对</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">收到</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="chat-time">4月29日 23:26</div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">今天辛苦了…</div>
+                    </div>
+                    <div class="message right">
+                        <div class="message-bubble">
+                            <img src="../../images/meme_xinku.jpg" class="chat-img">
+                        </div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="msg-bubble">节前差不多了，明天早点下班吧</div>
+                    </div>
+                    <div class="message right">
+                        <div class="msg-bubble">谢谢姐……</div>
+                        <img src="../../images/touxiang_wo.jpg" class="msg-avatar">
+                    </div>
+                    <div class="message left">
+                        <img src="../../images/touxiang_Selena.jpg" class="msg-avatar">
+                        <div class="message-bubble">
+                            <img src="../../images/meme_heart.jpg" class="chat-img">
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-footer">
+                    <div class="footer-icons">☺ 📂 ✂ 📞</div>
+                    <button class="send-btn">发送(S)</button>
+                </div>
+            </div>
+
+         <!--朋友圈面板-->
+            <div id="moments-panel" class="moments-panel" style="display: none;">
+                <div class="moments-header">
+                    <img src="../../images/pyq_background.jpg" class="moments-bg">
+                    <div class="user-info-wrap">
+                        <div class="user-nickname">今夜有雨</div>
+                        <img src="../../images/touxiang_wo.jpg" class="user-avatar">
+                    </div>
+                </div>
+
+                <!-- 2. 朋友圈列表 -->
+                <div class="moments-list">
+                    <!-- 1.楚月 -->
+                    <div class="moments-item">
+                        <img src="../../images/touxiang_chuyue.jpg" class="m-avatar">
+                        
+                        <!-- 内容 -->
+                        <div class="m-content">
+                            <div class="m-name">楚月</div>
+                            <div class="m-text">姐姐楚阳失联，知情者烦请速联系本人</div>
+                            
+                            <div class="m-footer">
+                                <span class="m-time"> 刚刚</span>
+                                <div class="m-action-btn">●●</div>
+                            </div>
+                        </div> <!-- m-content 结束 -->
+                    </div><!--m-moment-item-楚月1结束-->
+
+                    <!-- 2.楚阳 -->
+                    <div class="moments-item">
+                        <img src="../../images/touxiang_chuyang.jpg" class="m-avatar">
+                        
+                        <!-- 内容 -->
+                        <div class="m-content">
+                            <div class="m-name">楚阳</div>
+                            <div class="m-text">是时候了</div>
+                            
+                            <div class="m-footer">
+                                <span class="m-time">昨天 10:38</span>
+                                <div class="m-action-btn">●●</div>
+                            </div>
+
+                            <!-- 互动 -->
+                            <div class="m-interaction-box">
+                                <!-- 点赞部分 -->
+                                <div class="m-likes">今夜有雨</div>
+                                
+                                <!-- 评论部分 -->
+                                <div class="m-comments">
+                                    <div class="m-comment-item">
+                                        <span class="m-comment-user">楚月：</span>
+                                        姐你人呢？？？？？？
+                                    </div>
+                                </div>
+                            </div> <!-- 互动区结束 -->
+                        </div> <!-- m-content 结束 -->
+                    </div><!--m-moment-item-楚阳2结束-->
+                    <!--Selena-->
+                    <div class="moments-item">
+                        <img src="../../images/touxiang_Selena.jpg" class="m-avatar">
+                        <div class="m-content">
+                                <div class="m-name">Selena</div>
+                                <div class="m-text">剪秋，本宫的头好痛啊…</div>
+                                <img src="../../images/meme_toutong.jpg" class="m-img">
+                                
+                                <div class="m-footer">
+                                    <span class="m-time">2天前 20:25</span>
+                                    <div class="m-action-btn">●●</div>
+                                </div>
+
+                                <!-- 互动 -->
+                                <div class="m-interaction-box">
+                                    <!-- 点赞部分 -->
+                                    <div class="m-likes">今夜有雨</div>
+                                    
+                                    <!-- 评论部分 -->
+                                    <div class="m-comments">
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">今夜有雨：</span>
+                                            我头风也要犯了…
+                                        </div>
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">Selena</span> 回复 <span class="m-comment-user">今夜有雨：</span> 
+                                            一起加油！
+                                        </div>
+                                    </div>
+                                </div> <!-- 互动区结束 -->
+                            </div> <!-- m-content 结束 -->
+                        </div>
+                    </div> <!-- moments-item-我 结束 -->
+                    <!--楚阳-->
+                    <div class="moments-item">
+                        <img src="../../images/touxiang_chuyang.jpg" class="m-avatar">
+                        <div class="m-content">
+                                <div class="m-name">楚阳</div>
+                                <div class="m-text">rewind</div>
+                                <img src="../../images/song.jpg" class="m-img-song">
+                                
+                                <div class="m-footer">
+                                    <span class="m-time">3天前 23:57</span>
+                                    <div class="m-action-btn">●●</div>
+                                </div>
+
+                                <!-- 互动 -->
+                                <div class="m-interaction-box">
+                                    <!-- 点赞部分 -->
+                                    <div class="m-likes">今夜有雨, 楚月</div>
+                                    
+                                    <!-- 评论部分 -->
+
+                                    <div class="m-comments">
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">今夜有雨：</span>
+                                            天呐！！怎么梦回追星时啊！
+                                        </div>
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">楚阳</span> 回复 <span class="m-comment-user">今夜有雨：</span> 
+                                            好想徐予安啊
+                                        </div>
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">今夜有雨</span> 回复 <span class="m-comment-user">楚阳：</span> 
+                                            我也是TT
+                                        </div>
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">楚月：</span>
+                                            干啥这是
+                                        </div>
+                                        <div class="m-comment-item">
+                                            <span class="m-comment-user">楚阳</span> 回复 <span class="m-comment-user">楚月：</span> 
+                                            小朋友不要管大人的事
+                                        </div>
+                                    </div>
+                                </div> <!-- 互动区结束 -->
+                            </div> <!-- m-content 结束 -->
+                        </div>
+                    </div> <!-- moments-item-楚阳2 结束 -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function hideAllPanels() {
+            // 隐藏所有聊天面板
+            document.querySelectorAll('.chat-panel').forEach(p => p.classList.remove('active'));
+            // 隐藏朋友圈
+            const moments = document.getElementById('moments-panel');
+            if (moments) moments.style.display = 'none';
+        }
+
+        function showChat(chatId) {
+            hideAllPanels();
+            // 显示选中的聊天框
+            const target = document.getElementById('chat-' + chatId);
+            if (target) target.classList.add('active');
+
+            // 处理红点
+            const badge = document.getElementById('badge-' + chatId);
+            if (badge) badge.style.display = 'none';
+
+            // 列表高亮
+            document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('selected'));
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('selected');
+            }
+        }
+
+        function showMoments() {
+            hideAllPanels();
+            // 直接控制 display 属性，最稳妥
+            const moments = document.getElementById('moments-panel');
+            if (moments) {
+                moments.style.display = 'flex';
+                // 强制朋友圈占满整个父容器
+                moments.classList.add('active'); 
+            }
+            // 取消聊天列表高亮
+            document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('selected'));
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+    const viewer = document.getElementById('image-viewer');
+    const viewerImg = document.getElementById('viewer-img');
+
+    // 1. 监听整个页面的点击事件（重点捕获聊天图片）
+    document.addEventListener('click', function(e) {
+        // 如果点击的是聊天气泡里的图片（或者朋友圈里的图片，你也可以加上相应的类名）
+        if (e.target.classList.contains('chat-img') || e.target.classList.contains('m-img')) {
+            const imgSrc = e.target.getAttribute('src'); // 获取当前点击图片的路径
+            if (imgSrc) {
+                viewerImg.src = imgSrc; // 将放大层的图片路径设为当前图片
+                viewer.style.display = 'flex'; // 显示遮罩层（使用 flex 居中）
+            }
+        }
+    });
+
+    // 2. 点击遮罩层任意地方，关闭放大预览
+    viewer.addEventListener('click', function() {
+        viewer.style.display = 'none';
+        viewerImg.src = ''; // 清空路径，释放内存
+    });
+});
+    </script>
+</body>
+<div id="image-viewer" class="img-viewer-overlay" style="display: none;">
+    <span class="viewer-close">&times;</span>
+    <img class="viewer-content" id="viewer-img">
+</div>
+</html>

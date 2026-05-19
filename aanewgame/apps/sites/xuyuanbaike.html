@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>徐予安_百度百科</title>
+    <style>
+        /* --- 仿百科核心样式 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Helvetica, Arial, "Microsoft YaHei", sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            background-color: #fcfcfc;
+            padding-bottom: 80px;
+        }
+        
+        /* 顶部模拟导航栏 */
+        .header-bar {
+            width: 100%;
+            height: 40px;
+            background-color: #fafafa;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            font-size: 12px;
+            color: #666;
+        }
+        .header-bar span { margin-right: 15px; }
+        .header-bar .blue-text { color: #136ec2; cursor: pointer; }
+
+        /* 主体布局 */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            position: relative;
+        }
+
+        /* 左侧正文区 */
+        .main-content {
+            flex: 1;
+            padding-right: 30px;
+            min-width: 0; /* 防止溢出 */
+        }
+
+        /* 词条标题 */
+        .lemma-title {
+            margin-bottom: 15px;
+        }
+        .lemma-title h1 {
+            font-size: 34px;
+            font-weight: 400;
+            color: #000;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .lemma-title .sub-title {
+            font-size: 14px;
+            color: #666;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: bottom;
+            margin-bottom: 5px;
+        }
+
+        /* 词条概述概述 */
+        .lemma-summary {
+            font-size: 14px;
+            text-indent: 2em;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* 百科蓝色超链接样式 */
+        .baike-link {
+            color: #136ec2;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .baike-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 一级标题样式（带标志性左边框或下划线） */
+        .section-title {
+            font-size: 22px;
+            font-weight: 400;
+            color: #000;
+            margin: 35px 0 15px 0;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #ced1d6;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 120px;
+            height: 2px;
+            background-color: #4f83c3;
+        }
+
+        /* 二级标题（作品名等） */
+        .sub-section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0 10px 0;
+        }
+
+        /* 段落文字 */
+        p {
+            margin-bottom: 15px;
+            text-indent: 2em;
+            text-align: justify;
+        }
+
+        /* 右侧基本信息栏 (InfoBox) */
+        .infobox {
+            width: 300px;
+            border: 1px solid #e0e0e0;
+            background-color: #fbfbfb;
+            align-self: flex-start;
+            padding: 15px;
+            font-size: 13px;
+        }
+        
+        .infobox-title {
+            font-size: 16px;
+            font-weight: bold;
+            border-bottom: 1px solid #adbece;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+        .infobox-item {
+            display: flex;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .infobox-label {
+            width: 80px;
+            color: #666;
+            flex-shrink: 0;
+        }
+        .infobox-value {
+            color: #333;
+            flex: 1;
+        }
+
+        /* 左侧悬浮目录导航 */
+        .side-catalog {
+            position: fixed;
+            left: calc(50% - 640px);
+            top: 150px;
+            width: 120px;
+            border-left: 1px solid #ddd;
+            padding-left: 10px;
+            font-size: 12px;
+        }
+        .catalog-item {
+            margin-bottom: 8px;
+            cursor: pointer;
+            color: #555;
+            list-style: none;
+        }
+        .catalog-item:hover, .catalog-item.active {
+            color: #136ec2;
+            font-weight: bold;
+        }
+
+        /* 隐藏滚动条但保持功能 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 模拟顶部状态栏 -->
+    <div class="header-bar">
+        <span>进入词条页</span> | <span class="blue-text">登录</span> | <span class="blue-text">注册</span>
+    </div>
+
+    <!-- 左侧悬浮目录 -->
+    <div class="side-catalog">
+        <ul>
+            <li class="catalog-item" onclick="scrollToId('summary')">概述</li>
+            <li class="catalog-item" onclick="scrollToId('experience')">1 人物经历</li>
+            <li class="catalog-item" onclick="scrollToId('evaluation')">2 人物评价</li>
+            <li class="catalog-item" onclick="scrollToId('works')">3 代表作品</li>
+        </ul>
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        
+        <!-- 左侧正文区 -->
+        <div class="main-content">
+            <div class="lemma-title">
+                <h1 id="summary">徐予安</h1>
+                <div class="sub-title">（中国内地女演员）</div>
+            </div>
+
+            <div class="lemma-summary">
+                徐予安，中国内地女演员，2000年8月10日出生。2016年因发布情景类短视频走红网络，早期以细腻的生活化表达和极强的人物观察能力受到关注。后凭借校园剧《落日晴空》正式进入影视圈，并因自然克制、极具“人物感”的表演风格迅速成为新生代演员代表人物之一。
+            </div>
+
+            <!-- 人物经历 -->
+            <div class="section-title" id="experience">人物经历</div>
+            <p>2016年，徐予安以短视频创作者身份受到关注。其早期视频多聚焦青春期情绪、校园关系与普通人的微妙情感表达，因风格真实细腻积累第一批粉丝。</p>
+            <p>2017年，出演校园青春剧《落日晴空》女主角陈昭。该剧原本并不被市场看好，但播出后因徐予安对角色细腻而连贯的塑造意外走红。她将一个原本略显套路化的青春暗恋角色演出了真实的青春羞耻感与情感逻辑，“徐予安式青春感”一度成为网络热门讨论词条。</p>
+            <p>2018年，签约娱乐公司<span class="baike-link">夏兴文化</span>。同年接受采访时表示“梦想是成为戛纳影后”，引发巨大舆论争议。部分网友认为其“野心大于能力”，也有人开始重新讨论她在《落日晴空》中展现出的表演天赋。</p>
+            <p>2019年，主演音乐题材文艺电影《雾中人》，饰演音乐制作人“凯拉”。影片于2020年上映后口碑迅速发酵，徐予安凭借克制而富有层次的演技获得广泛认可，并于同年获得金马奖最佳女配角。许多影评人认为，《雾中人》真正奠定了她作为演员的地位。</p>
+            <p>同年主演职场剧《梧桐道》，饰演初入职场的孟川川。剧集播出后热度与收视双爆，成为年度现象级电视剧。</p>
+            <p>2020年底，网传徐予安将出演电影《南山下》。</p>
+            <p>2021年1月，徐予安发布微博“是时候了”，随后<span class="baike-link">夏兴文化</span>宣布与其解约。自此，徐予安完全从公众视野中消失，至今仍被不少观众视为“最令人遗憾的新生代演员”之一。</p>
+
+            <!-- 人物评价 -->
+            <div class="section-title" id="evaluation">人物评价</div>
+            <p>徐予安以极具生活感和人物逻辑性的表演风格闻名，擅长通过细微动作与情绪停顿呈现角色内心，被评价为“能够读懂人物的人”。</p>
+            <p>由于在事业上升期突然离开影视行业，以及未能上映的《南山下》，徐予安长期被视为娱乐圈“时代遗憾”式人物之一。</p>
+
+            <!-- 代表作品 -->
+            <div class="section-title" id="works">代表作品</div>
+            
+            <div class="sub-section-title">《落日晴空》</div>
+            <p>2018年播出的校园青春剧，徐予安饰演女主角“陈昭”。</p>
+            <p>《落日晴空》的故事发生在中学时期。陈昭成绩优秀、性格安静，看起来总是有些冷淡疏离。她暗恋同学宋允很多年，却始终不愿意承认自己的感情。两人之间长期维持着一种模糊暧昧的关系：一起值日、放学顺路回家、深夜聊天、在别人起哄时故意装作不熟。但谁都没有真正开口。</p>
+            <p>随着高考临近，两人因为误会、自尊和不成熟不断错过。陈昭始终无法坦率表达自己的需求，而宋允也始终保持若即若离的态度。最终毕业那天，两人谁也没有告白。陈昭决定离开那段没有结果的青春，只把那个穿校服站在夕阳下的男生留在记忆里。</p>
+            <p>该剧原本只是低成本校园网剧，剧情简单，播出前并不被业内看好，但徐予安对“陈昭”极其细腻而真实的塑造引发观众共鸣，让角色迅速出圈。她没有将角色演成传统意义上的“傲娇女主”，而是演出了青春期女孩面对喜欢时的羞耻、自我保护与表达障碍。很多观众认为，《落日晴空》之所以能在已经饱满的校园言情剧集中独树一帜，正是因为真实动人的情感互动和贴近现实的人物塑造。真正打动人的并不是爱情本身，而是“就算很喜欢，也始终不承认”的微妙青春情绪。</p>
+
+            <div class="sub-section-title">《雾中人》</div>
+            <p>2020年上映的音乐题材文艺电影，徐予安饰演女主角“凯拉”。</p>
+            <p>凯拉是一位极有天赋的独立音乐制作人。她长期为男友所在的乐队写歌，但作品始终没有真正火起来。后来，作为乐队主唱的男友擅自修改了她创作的一首歌，并以更商业化的方式重新演绎，结果歌曲意外爆红。所有人都觉得凯拉终于“成功了”，但凯拉却无法接受，因为她认为那已经不是她真正想表达的东西。</p>
+            <p>与此同时，她发现男友长期出轨，两人关系彻底破裂。乐队中的贝斯手格蕾一直不满主唱过度迎合市场，也逐渐意识到凯拉才是真正的创作者。两个长期被忽视的人因此走近，并决定一起离开乐队。</p>
+            <p>电影后半段围绕凯拉与前男友之间关于歌曲版权、创作署名以及表达权的争夺展开。相比传统意义上的爱情电影，《雾中人》更像一个关于“创作者如何创作”的故事。影片大量描绘了录音室、地下live house与创作过程中的细节，同时也探讨了艺术表达在商业体系中的异化。</p>
+            <p>徐予安在片中的表演极为克制，大量情绪并不依靠爆发式台词完成，而是通过眼神、停顿和细微动作表达角色长期压抑的疲惫与愤怒。许多影评人认为，她将“凯拉”演成了一个真正活着的创作者，而非单纯的文艺片符号人物。她也凭借这一角色获得金马奖最佳女配角。</p>
+
+            <div class="sub-section-title">《梧桐道》</div>
+            <p>2020年播出的都市职场剧，徐予安饰演女主角“孟川川”。</p>
+            <p>孟川川出身普通，大学毕业后独自进入大城市工作。她最开始只是公司里最不起眼的新员工：不会处理人际关系、不懂职场规则、经常加班到深夜，却还是会因为一点小错误被领导责备。她努力、敏感、倔强，希望通过自己的能力在城市里真正站稳脚跟。</p>
+            <p>剧集前半部分主要围绕孟川川的职场成长展开。她经历了被同事排挤、方案被抢功劳、理想主义被现实消磨，也逐渐学会如何在复杂的人际关系中保护自己。许多观众尤其喜欢角色身上那种“普通人的狼狈感”，认为她不像传统职场剧里永远正确、永远强大的角色，更贴近现实中刚毕业的年轻人。剧集后半部分围绕孟川川与上司顾隽的感情纠葛展开，几经反转的剧情使原本偏现实主义的职场成长故事逐渐转向更商业化的都市情感剧。该剧因贴近年轻人的焦虑与生存状态、跌宕波折的情感互动而获得巨大热度，成为2020年现象级爆款剧之一。</p>
+        </div>
+
+        <!-- 右侧基本信息栏 -->
+        <div class="infobox">
+            <div class="infobox-title">基本信息</div>
+            
+            <div class="infobox-item">
+                <div class="infobox-label">中文名</div>
+                <div class="infobox-value">徐予安</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">国籍</div>
+                <div class="infobox-value">中国</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">出生日期</div>
+                <div class="infobox-value">2000年8月10日</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">职业</div>
+                <div class="infobox-value">演员、短视频创作者</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">经纪公司</div>
+                <div class="infobox-value">夏兴文化（已解约）</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">微博</div>
+                <div class="infobox-value" style="color: #136ec2;">@徐予安yuan</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">代表作品</div>
+                <div class="infobox-value">《落日晴空》<br>《雾中人》<br>《梧桐道》</div>
+            </div>
+            <div class="infobox-item">
+                <div class="infobox-label">主要成就</div>
+                <div class="infobox-value">2020年金马奖最佳女配角</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 左侧目录点击跳转逻辑
+        function scrollToId(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                
+                // 切换高亮
+                document.querySelectorAll('.catalog-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

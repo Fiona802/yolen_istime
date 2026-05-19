@@ -1,0 +1,506 @@
+/* ==========================================================================
+   1. 设计系统全局变量
+   ========================================================================== */
+:root {
+    --site-bg: #ffffff;
+    --site-bg-alt: #f8fafc;
+    --site-border: #e2e8f0;
+    --site-text: #0f172a;
+    --site-text-muted: #475569;
+    --primary-gold: #c5a880; /* 高奢暗金 */
+    
+    /* 独立内网系统专用变量 */
+    --intra-bg: #111113;
+    --intra-card: #1a1a1e;
+    --intra-border: #2d2d34;
+    --intra-text: #ffffff;
+    --intra-text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+}
+
+body {
+    background-color: var(--site-bg);
+    color: var(--site-text);
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. 集团公开官网样式 (纯白大气)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--site-border);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--site-text);
+}
+
+.sub-logo {
+    font-size: 9px;
+    color: var(--primary-gold);
+    display: block;
+    letter-spacing: 1.5px;
+    font-weight: 400;
+    margin-top: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-item {
+    color: var(--site-text-muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--site-text);
+}
+
+.login-btn {
+    border: 1px solid var(--primary-gold);
+    color: var(--primary-gold) !important;
+    padding: 8px 22px;
+    border-radius: 4px;
+}
+
+.login-btn:hover {
+    background: var(--primary-gold);
+    color: #ffffff !important;
+}
+
+.content-wrapper {
+    margin-top: 80px;
+    padding: 40px 50px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* 首页 Banner */
+.hero-banner {
+    padding: 80px 0;
+    text-align: center;
+    background: radial-gradient(circle at top, rgba(197,168,128,0.12) 0%, rgba(255,255,255,0) 65%);
+}
+
+.group-tag {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--primary-gold);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.hero-banner h1 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero-banner p {
+    color: var(--site-text-muted);
+    font-size: 17px;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    max-width: 1200px;
+    margin: 10px auto 40px;
+}
+
+.card {
+    background: var(--site-bg-alt);
+    border: 1px solid var(--site-border);
+    padding: 35px;
+    border-radius: 6px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-gold);
+    padding-left: 12px;
+}
+
+.card p {
+    color: var(--site-text-muted);
+    font-size: 14.5px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* 关于我们分栏 */
+.about-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 20px auto 0;
+}
+
+.ceo-speech-box {
+    background: #fafaf9;
+    border: 1px solid var(--site-border);
+    border-top: 5px solid var(--primary-gold);
+    padding: 35px 30px;
+    border-radius: 4px;
+    position: relative;
+}
+
+.quote-icon {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    font-size: 80px;
+    color: rgba(197,168,128,0.15);
+    font-family: Georgia, serif;
+}
+
+.speech-p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #334155;
+    margin-bottom: 14px;
+    text-align: justify;
+    position: relative;
+    z-index: 2;
+}
+
+.speech-sign {
+    text-align: right;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--site-text-muted);
+}
+
+.highlight-name {
+    font-weight: 700;
+    color: #000;
+}
+
+.structure-box {
+    margin-top: 30px;
+    background: #ffffff;
+    border: 1px solid var(--site-border);
+    padding: 30px;
+    border-radius: 4px;
+}
+
+.structure-box h3, .company-intro h2, .timeline-container h3 {
+    margin-bottom: 20px;
+}
+
+.struct-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.struct-item {
+    font-size: 13.5px;
+    color: var(--site-text-muted);
+    line-height: 1.5;
+}
+
+.intro-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #334155;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.timeline {
+    border-left: 2px solid var(--site-border);
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background: var(--primary-gold);
+    border-radius: 50%;
+}
+
+.year {
+    font-weight: 700;
+    color: var(--primary-gold);
+    font-size: 15px;
+    display: inline-block;
+    width: 60px;
+}
+
+.event {
+    font-size: 14px;
+    color: var(--site-text-muted);
+}
+
+.about-bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+    border-top: 1px solid var(--site-border);
+    padding-top: 40px;
+}
+
+.values-sub {
+    margin-top: 15px;
+    background: var(--site-bg-alt);
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.values-sub p span {
+    font-weight: bold;
+    color: var(--primary-gold);
+}
+
+.public-welfare-list {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: var(--site-text-muted);
+}
+
+.welfare-footer-quote {
+    font-style: italic;
+    color: var(--primary-gold);
+    font-size: 14px;
+}
+
+.system-announcement-bar {
+    max-width: 1200px;
+    margin: 40px auto 10px;
+    background: #fffbeb;
+    border: 1px dashed #f59e0b;
+    padding: 15px 20px;
+    font-size: 13px;
+    color: #b45309;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   3. 登录弹窗 
+   ========================================================================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: #ffffff;
+    border-radius: 8px;
+    border-top: 4px solid var(--primary-gold);
+    padding: 40px;
+    width: 420px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+.close-modal {
+    position: absolute; right: 20px; top: 15px;
+    font-size: 26px; cursor: pointer; color: var(--site-text-muted);
+}
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; font-size: 13px; margin-bottom: 8px; color: var(--site-text-muted); }
+.input-group input { width: 100%; padding: 12px; background: var(--site-bg-alt); border: 1px solid var(--site-border); border-radius: 4px; }
+.input-group input:focus { outline: none; border-color: var(--primary-gold); background: #fff; }
+.error-msg { color: #ef4444; font-size: 12px; margin-bottom: 15px; height: 16px; }
+.submit-btn { width: 100%; padding: 12px; background: var(--primary-gold); color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
+
+/* ==========================================================================
+   4. 【核心改动】独立内网邮箱样式 (纯深色独立渲染，绝无冲突)
+   ========================================================================== */
+.intranet-body {
+    background-color: #0b0b0c;
+    padding: 30px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intranet-wrapper {
+    width: 100%;
+    max-width: 1250px;
+}
+
+.intranet-panel {
+    background-color: var(--intra-bg);
+    color: var(--intra-text);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border: 1px solid #222;
+}
+
+.intranet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--primary-gold);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.logout-link { color: var(--primary-gold); text-decoration: none; margin-left: 10px; }
+.intranet-layout { display: flex; gap: 20px; height: 560px; }
+.intranet-sidebar { width: 200px; display: flex; flex-direction: column; gap: 10px; }
+
+.sidebar-btn {
+    background: var(--intra-card); border: 1px solid var(--intra-border); color: var(--intra-text-muted);
+    padding: 14px 15px; text-align: left; cursor: pointer; border-radius: 4px; font-size: 14px;
+}
+.sidebar-btn:hover, .sidebar-btn.active { background: var(--primary-gold); color: #000000; font-weight: 600; }
+
+.intranet-main { flex: 1; background: var(--intra-card); border: 1px solid var(--intra-border); border-radius: 6px; padding: 25px; }
+.email-system { display: flex; width: 100%; height: 100%; gap: 20px; }
+.email-list { width: 300px; border-right: 1px solid var(--intra-border); overflow-y: auto; padding-right: 10px; }
+
+.email-item { padding: 15px; border-bottom: 1px solid var(--intra-border); cursor: pointer; border-radius: 4px; margin-bottom: 6px; background: rgba(255,255,255,0.01); }
+.email-item:hover { background: rgba(255,255,255,0.06); }
+.email-item.unread { border-left: 4px solid var(--primary-gold); background: rgba(197, 168, 128, 0.04); }
+.email-item .mail-title { font-weight: 600; font-size: 14px; color: #fff; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.email-item .mail-date { font-size: 12px; color: var(--intra-text-muted); }
+
+.email-detail { flex: 1; padding: 5px 10px; overflow-y: auto; }
+.mail-header-view { border-bottom: 1px solid var(--intra-border); padding-bottom: 15px; margin-bottom: 15px; }
+.mail-body-view { line-height: 1.8; color: #cbd5e1; font-size: 14.5px; }
+.placeholder-text { color: #475569; text-align: center; margin-top: 200px; font-size: 14px; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ==========================================================================
+   5. 邮件附件与查看弹窗样式
+   ========================================================================== */
+.mail-attachment-section {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--intra-border);
+}
+
+.attachment-title-tag {
+    font-size: 13px;
+    color: var(--intra-text-muted);
+    margin-bottom: 8px;
+}
+
+.attachment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #252529;
+    border: 1px solid var(--intra-border);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.attachment-btn:hover {
+    background: #2e2e35;
+    border-color: var(--primary-gold);
+}
+
+.attachment-icon {
+    color: var(--primary-gold);
+    font-weight: bold;
+}
+
+/* 附件图片放大灯箱 */
+.attachment-box {
+    background: #1a1a1e;
+    border: 1px solid var(--intra-border);
+    border-radius: 6px;
+    padding: 25px;
+    max-width: 80%;
+    max-height: 85vh;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+}
+
+.attachment-box h4 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 15px;
+    border-left: 3px solid var(--primary-gold);
+    padding-left: 8px;
+}
+
+.img-container {
+    overflow: auto;
+    text-align: center;
+}
+
+.img-container img {
+    max-width: 100%;
+    max-height: 65vh;
+    border-radius: 2px;
+    border: 1px solid #000;
+}

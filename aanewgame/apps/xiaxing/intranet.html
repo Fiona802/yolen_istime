@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏兴集团 - 内部网络管理中心</title>
+    <link rel="stylesheet" href="xiaxing.css">
+</head>
+<body class="intranet-body">
+
+    <main class="intranet-wrapper">
+        <div class="intranet-panel">
+            <!-- 内网头部 -->
+            <div class="intranet-header">
+                <h2>夏兴集团 - 内部网络管理中心 (Secured)</h2>
+                <div class="user-info">
+                    当前系统员工：<span id="current-user">加载中...</span>
+                    <a href="xiaxing.html" class="logout-link">[安全退出]</a>
+                </div>
+            </div>
+            
+            <!-- 两栏系统 -->
+            <div class="intranet-layout">
+                <!-- 左侧菜单 -->
+
+                <!-- 右侧邮箱正文 -->
+                <div class="intranet-main">
+                    <div class="email-system">
+                        <div class="email-list" id="email-list">
+                            <!-- 由 JS 动态渲染 -->
+                        </div>
+                        <div class="email-detail" id="email-detail">
+                            <p class="placeholder-text">请在左侧选择一封机密工作邮件进行查阅</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="xiaxing.js"></script>
+    <script>
+        // 进入页面后，立刻读取存在本地的工号并初始化邮箱
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = localStorage.getItem("loggedInUser") || "xx007";
+            document.getElementById('current-user').innerText = user;
+            renderEmailList(); 
+        });
+    </script>
+    <!-- 附加：图片附件放大查看弹窗 -->
+    <div class="modal-overlay" id="attachment-modal" onclick="closeAttachmentModalOnOverlay(event)">
+        <div class="attachment-box">
+            <span class="close-modal" onclick="closeAttachmentModal()">&times;</span>
+            <h4 id="attachment-title">查看附件图片</h4>
+            <div class="img-container">
+                <!-- 这里的 src 会通过 JS 动态改变 -->
+                <img id="attachment-img" src="" alt="线索图片">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟桌面</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="screen">
+        <div id="desktop">
+            <!-- 微信图标 -->
+            <div class="icon" onclick="openApp('wechat')">
+                <div class="icon-img">💬</div>
+                <div class="icon-text">微信</div>
+            </div>
+            <!--浏览器图标-->
+            <div class="icon" onclick="openApp('browser')">
+                <div class="icon-img">🌐</div> 
+                 <div class="icon-text">浏览器</div>
+            </div>
+             <!-- QQ图标 -->
+            <div class="icon" onclick="openApp('qq')">
+                <div class="icon-img">🐧</div> <div class="icon-text">QQ</div>
+            </div>
+            <!-- 微信窗口 -->
+            <div id="wechat-window" class="window hidden">
+                <div class="window-header">
+                    <span>微信</span>
+                    <button class="close-btn" onclick="closeApp('wechat')">×</button>
+                </div>
+                <!-- 重点：指向 apps 文件夹下的 wechat.html -->
+                <iframe src="apps/wechat/wechat.html" frameborder="0" class="app-iframe"></iframe>
+            </div>
+            
+
+            <!--QQ窗口-->
+            <div id="qq-window" class="window hidden">
+                <div class="window-header">
+                    <span>QQ</span>
+                    <button class="close-btn" onclick="closeApp('qq')">×</button>
+                </div>
+                <iframe src="apps/qq/qq.html" frameborder="0" class="app-iframe"></iframe>
+            </div>
+            <!--浏览器窗口-->
+            <div id="browser-window" class="window hidden">
+            <div class="window-header">
+                <span>网络浏览器</span>
+                <button class="close-btn" onclick="closeApp('browser')">×</button>
+            </div>
+            <iframe src="apps/browser/browser.html" frameborder="0" class="app-iframe"></iframe>
+        </div>
+        </div>
+
+        <!-- 任务栏 -->
+        <div id="taskbar">
+            <div class="start-btn">田</div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="在这里输入线索搜索...">
+            </div>
+            <div class="system-tray">
+                <div class="tray-lang">中</div>
+                <div class="tray-icons-group">
+                    <span>📶</span><span>🔊</span><span>🔋</span>
+                </div>
+                <div class="tray-datetime">
+                    <div class="time">18:20</div>
+                    <div class="date">2026/4/30</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

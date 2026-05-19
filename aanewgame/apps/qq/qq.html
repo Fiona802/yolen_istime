@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>QQ</title>
+    <link rel="stylesheet" href="qq.css">
+</head>
+<body>
+    <div class="qq-container">
+        <div class="left-panel">
+            <div class="user-profile">
+                <img src="../../images/touxiang_wo_qq.jpg" alt="头像" class="avatar">
+                <div class="user-info">
+                    <div class="nickname">今夜有雨</div>
+                    <div class="status">● 我在听歌</div>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="qq-search-input" placeholder="🔍 搜索QQ号/群">
+                <button id="search-btn">搜索</button>
+            </div>
+            
+            <div class="chat-list">
+                <div class="chat-item active">
+                    <img src="../../images/touxiang_luren_qq.jpg" class="avatar">
+                    <div class="chat-meta">
+                        <div class="chat-name">小夏</div>
+                        <div class="chat-msg">[在线] 刚才发你的文件看了吗？</div>
+                    </div>
+                </div>
+                <div class="chat-item">
+                    <img src="../../images/touxiang_lichuanshifu.png" class="avatar">
+                    <div class="chat-meta">
+                        <div class="chat-name">漓川师附18-1班群</div>
+                        <div class="chat-msg">[QQ红包] 拼手气红包</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel" id="right-panel">
+            <div class="empty-state">
+                <p>暂无查看的联系人</p>
+                <p class="sub-text">请在左侧搜索框输入QQ号查找</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="qq.js"></script>
+</body>
+</html>

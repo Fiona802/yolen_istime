@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<title>微博</title>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="weibo.css">
+</head>
+
+<body>
+    <header class="weibo-nav">
+        <div class="search-wrapper">
+            <div class="search-bar">
+                <input type="text" id="weibo-search-input" placeholder="搜索微博账号...">
+            </div>
+            <div id="search-results" class="search-dropdown" style="display: none;"></div>
+        </div>
+        
+        <div class="nav-right">
+            <button onclick="logout()" class="logout-btn">退出登录</button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <section class="profile-section">
+            <div class="main-avatar-container">
+                <img id="main-avatar" src="" class="avatar-img">
+            </div>
+            <div id="profile-name" class="profile-name">加载中...</div>
+            <div id="profile-bio" class="profile-bio">
+                <span class="bio-icon">📄</span> <span id="bio-text">加载中...</span>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item"><b id="stat-follow">0</b><br>关注</div>
+                <div class="stat-item"><b id="stat-fans">0</b><br>粉丝</div>
+                <div class="stat-item"><b id="stat-likes">0</b><br>转赞评</div>
+            </div>
+
+        </section>
+
+        <div id="feed-container"></div>
+    </div>
+
+    <script src="weibo_logic.js"></script>
+</body>
+</html>

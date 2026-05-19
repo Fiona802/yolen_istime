@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模拟浏览器 - 搜索</title>
+    <link rel="stylesheet" href="browser.css">
+</head>
+<body>
+
+    <div class="search-container">
+        <div class="logo">
+            <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
+        </div>
+        
+        <form id="searchForm" onsubmit="handleSearch(event)">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="输入关键词搜索..." autocomplete="off" autofocus oninput="showSuggestions()">
+                
+                <ul id="suggestionBox" class="suggestion-list"></ul>
+                
+                <button type="submit" class="search-btn-inline">AI Mode</button>
+            </div>
+            
+            <div class="buttons">
+                <button type="submit">Google 搜索</button>
+                <button type="button" id="luckyBtn">手气不错</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="browser.js"></script>
+</body>
+</html>
